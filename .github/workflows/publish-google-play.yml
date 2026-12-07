@@ -32,6 +32,11 @@ on:
           - completed
           - draft
         default: completed
+      upload_graphics:
+        description: 'Replace store screenshots and the feature graphic on every listing language with the files in play-store/'
+        required: false
+        type: boolean
+        default: false
       changes_not_sent_for_review:
         description: 'Commit the Play edit without auto-sending for review. Required when the app has an unresolved policy violation or other change that Play refuses to auto-review; you then submit for review manually from Play Console.'
         required: false
@@ -159,4 +164,5 @@ jobs:
           LISTING_DIR: play-store/listing
           LISTING_LANGUAGE: en-US
           CHANGES_NOT_SENT_FOR_REVIEW: ${{ github.event.inputs.changes_not_sent_for_review }}
+          UPLOAD_GRAPHICS: ${{ github.event.inputs.upload_graphics }}
         run: node scripts/publish-google-play.mjs

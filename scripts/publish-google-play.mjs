@@ -12,6 +12,9 @@
 //   LISTING_DIR                        default play-store/listing
 //   LISTING_LANGUAGE                   default en-US
 //   RELEASE_NOTES_PATH                 default distribution/whatsnew/whatsnew-en-US
+//   UPLOAD_GRAPHICS                    "true" replaces screenshots and the feature
+//                                      graphic on every listing language with the
+//                                      files in play-store/ (default false)
 //   CHANGES_NOT_SENT_FOR_REVIEW        "true" commits without sending for review;
 //                                      otherwise the script attempts auto-review and
 //                                      falls back to no-review if Play refuses.
@@ -177,6 +180,34 @@ try {
       requestBody: listingBody,
     });
     console.log(`Updated ${listing.language} store listing.`);
+  }
+
+  if ((process.env.UPLOAD_GRAPHICS || "").toLowerCase() === "true") {
+    const root = "play-store";
+    const pngs = (dir) =>
+      existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".png")).sort().map((f) => path.join(dir, f)) : [];
+    const sets = {
+      phoneScreenshots: pngs(path.join(root, "screenshots/phone")),
+      sevenInchScreenshots: pngs(path.join(root, "screenshots/tablet-7in")),
+      tenInchScreenshots: pngs(path.join(root, "screenshots/tablet-10in")),
+      featureGraphic: [path.join(root, "feature-graphic/feature_graphic_1024x500.png")].filter(existsSync),
+    };
+    for (const listing of allListings) {
+      for (const [imageType, files] of Object.entries(sets)) {
+        if (!files.length) continue;
+        await pub.edits.images.deleteall({ packageName: PACKAGE_NAME, editId, language: listing.language, imageType });
+        for (const file of files) {
+          await pub.edits.images.upload({
+            packageName: PACKAGE_NAME,
+            editId,
+            language: listing.language,
+            imageType,
+            media: { mimeType: "image/png", body: createReadStream(file) },
+          });
+        }
+        console.log(`Replaced ${imageType} (${files.length}) for ${listing.language}.`);
+      }
+    }
   }
 
   let releaseNotes = "";
