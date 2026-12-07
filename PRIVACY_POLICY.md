@@ -124,7 +124,7 @@ ScamRadar requests the following permissions:
 | `INTERNET` | AdMob ads, Firebase Analytics, model download, community reports | Automatic at install |
 | `ACCESS_NETWORK_STATE` | Check connectivity for model download | Automatic at install |
 | `RECORD_AUDIO` | Voicemail recording | Only when you use the voicemail scan feature |
-| `READ_MEDIA_AUDIO` | Voicemail file import | Only when you import an audio file |
+| (none) | Voicemail file import uses the Android file picker, so no storage permission is needed | When you choose a file |
 | `CAMERA` | QR code scanning to join a family group | Only when you tap "Scan QR" in Family Join |
 | `POST_NOTIFICATIONS` | Model download progress | Only during model download |
 | `FOREGROUND_SERVICE` | Background model download | Only during model download |
