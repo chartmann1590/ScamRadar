@@ -12,12 +12,12 @@ import math
 import os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-PHONE_OUT_DIR = "h:/new-app/play-store/screenshots/phone"
-TAB7_DIR = "h:/new-app/play-store/screenshots/tablet-7in"
-TAB10_DIR = "h:/new-app/play-store/screenshots/tablet-10in"
+PHONE_OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + "/screenshots/phone"
+TAB7_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + "/screenshots/tablet-7in"
+TAB10_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + "/screenshots/tablet-10in"
 os.makedirs(TAB7_DIR, exist_ok=True)
 os.makedirs(TAB10_DIR, exist_ok=True)
-RAW = "h:/new-app/play-store/screenshots/raw"
+RAW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + "/screenshots/raw"
 
 BG_DEEP = (8, 14, 50)
 BG_BRAND = (45, 79, 224)
@@ -30,45 +30,45 @@ AMBER = (255, 211, 105)
 
 SLIDES = [
     ("01_home.png",
-     "Paste any scam.\nGet an answer in 3 seconds.",
-     "Free, on-device AI. No account. No upload.",
+     'Paste a suspicious message.\nGet a clear answer.',
+     'On-device AI checks texts, emails and links for common scam signs.',
      CYAN,
-     ["100% On-Device", "No Account", "Free Forever"]),
+     ['On-Device AI', 'Plain English', 'Free to Start']),
     ("03_scanning.png",
-     "100% on your phone.\nNothing ever uploaded.",
-     "Your messages literally cannot leak — we never receive them.",
+     'Scans run on your phone.',
+     'Messages you scan are checked on this device and are not sent to us.',
      GREEN,
-     ["Private by Design", "Works Offline", "No Tracking"]),
+     ['On-Device Scans', 'Works Offline', 'Private by Design']),
     ("04_result_scam.png",
-     "Clear verdict.\nIn plain English.",
-     "Suspicious • Likely Scam • Looks Safe — with a confidence score.",
+     'Clear verdict.\nIn plain English.',
+     'Suspicious • Likely Scam • Looks Safe, with a confidence score.',
      WARN,
-     ["Confidence Score", "Red Flags Shown", "Plain English"]),
+     ['Confidence Score', 'Red Flags Shown', 'Plain English']),
     ("05_result_scam_detail.png",
-     "Know exactly\nwhat to do next.",
-     "Red flags highlighted. Step-by-step actions you can take right now.",
+     'Know what\nto do next.',
+     'Red flags highlighted, with suggested next steps.',
      AMBER,
-     ["What To Do", "Red Flag Phrases", "Share Card"]),
+     ['What To Do', 'Red Flag Phrases', 'Share Card']),
     ("09_result_safe.png",
-     "Peace of mind\nfor real messages too.",
-     "When it's legit, you'll know — fast.",
+     'Peace of mind\nfor real messages too.',
+     'When a message looks legitimate, ScamRadar tells you.',
      GREEN,
-     ["Looks Safe", "Confidence Score", "Plain English"]),
+     ['Looks Safe', 'Confidence Score', 'Plain English']),
     ("11_library_detail.png",
-     "Learn the 12 top\nscam patterns of 2026.",
-     "Phishing, AI voice cloning, IRS, USPS, romance, crypto…",
+     'Learn common\nscam patterns.',
+     'Phishing, impersonation, delivery, romance, crypto and more.',
      CYAN,
-     ["12 Patterns", "Real Examples", "Spot Spotting Tips"]),
+     ['Scam Library', 'Real Examples', 'Spotting Tips']),
     ("07_history.png",
-     "Your last 50 scans.\nLocal. Private. Yours.",
-     "Stored only on your device. Delete anytime.",
+     'Your recent scans.\nStored on your device.',
+     'Scan history stays on this phone. Clear it anytime.',
      AMBER,
-     ["Local Only", "Searchable", "Delete Anytime"]),
+     ['Local Only', 'Searchable', 'Clear Anytime']),
     ("08_settings.png",
-     "Free forever.\nWorks offline.",
-     "No subscription. No paywall. No ads in the scanner.",
+     'Scanning works offline\nafter setup.',
+     'The AI model downloads once, then scans run without a connection.',
      CYAN,
-     ["Free", "Offline", "AI On-Device"]),
+     ['One-Time Download', 'Offline Scans', 'AI On-Device']),
 ]
 
 
@@ -76,6 +76,8 @@ def font(size, bold=False):
     candidates = [
         "C:/Windows/Fonts/segoeuib.ttf" if bold else "C:/Windows/Fonts/segoeui.ttf",
         "C:/Windows/Fonts/arialbd.ttf" if bold else "C:/Windows/Fonts/arial.ttf",
+        "/usr/share/fonts/opentype/inter/Inter-Bold.otf" if bold else "/usr/share/fonts/opentype/inter/Inter-Regular.otf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     ]
     for c in candidates:
         try:

@@ -4,10 +4,11 @@ Renders a vivid hero with the brand shield on the left, a clear value
 proposition on the right, and three quick-trust chips along the bottom.
 """
 import math
+import os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 
 W, H = 1024, 500
-OUT = "h:/new-app/play-store/feature-graphic/feature_graphic_1024x500.png"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + "/feature-graphic/feature_graphic_1024x500.png"
 
 BG_DEEP = (8, 14, 50)
 BG_BRAND = (45, 79, 224)
@@ -23,6 +24,7 @@ def font(size, bold=False):
     candidates = [
         "C:/Windows/Fonts/segoeuib.ttf" if bold else "C:/Windows/Fonts/segoeui.ttf",
         "C:/Windows/Fonts/arialbd.ttf" if bold else "C:/Windows/Fonts/arial.ttf",
+        "/usr/share/fonts/opentype/inter/Inter-Bold.otf" if bold else "/usr/share/fonts/opentype/inter/Inter-Regular.otf",
     ]
     for c in candidates:
         try:
@@ -156,16 +158,16 @@ def make():
 
     # Subhead
     fnt_sub = font(22)
-    sub = "On-device AI catches scam texts, emails, and voicemails in 3 seconds."
+    sub = "On-device AI checks texts, emails and voicemails for scam signs."
     # wrap to two lines if needed
     y = 268
-    d.text((rx, y), "On-device AI catches scam texts, emails,", fill=(220, 230, 255), font=fnt_sub)
-    d.text((rx, y + 30), "and voicemails in 3 seconds. 100% private.", fill=(220, 230, 255), font=fnt_sub)
+    d.text((rx, y), "On-device AI checks texts, emails", fill=(220, 230, 255), font=fnt_sub)
+    d.text((rx, y + 30), "and voicemails for common scam signs.", fill=(220, 230, 255), font=fnt_sub)
 
     # Bottom trust chips
-    chips = [("100% On-Device", GREEN),
-             ("No Account", CYAN),
-             ("Free Forever", AMBER)]
+    chips = [("On-Device AI", GREEN),
+             ("Plain English", CYAN),
+             ("Free to Start", AMBER)]
     fnt_chip = font(20, True)
     chip_y = 396
     cx_pos = rx
