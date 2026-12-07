@@ -1,41 +1,38 @@
-Einfügen. Prüfen. Nicht täuschen lassen.
+Einfügen. Prüfen. Erst nachdenken, dann antworten.
 
-ScamRadar ist eine kostenlose KI, die direkt auf Ihrem Gerät läuft und Ihnen in Sekundenschnelle mitteilt, ob eine verdächtige SMS, E-Mail, Sprachnachricht oder ein Weblink ein Betrugsversuch ist – verständlich und nachvollziehbar erklärt.
+ScamRadar nutzt ein KI-Modell direkt auf Ihrem Gerät, um einzuschätzen, ob eine verdächtige SMS, E-Mail, Sprachnachricht oder ein Link nach Betrug aussieht, und erklärt die Warnzeichen.
 
-KI-Betrug stieg 2025 um 1.210 % und Stimmklone um 1.633 %. Sie verdienen eine verlässliche Zweitmeinung, die Betrügern immer einen Schritt voraus ist.
+ScamRadar liefert eine automatische Zweitmeinung. Sie kann falsch sein. Verlassen Sie sich auch auf Ihr eigenes Urteil und kontaktieren Sie Firmen oder Personen nur über eine Nummer oder Website, der Sie bereits vertrauen.
 
 WARUM SCAMRADAR
-• 100 % auf dem Gerät: Ihre Nachrichten verlassen niemals Ihr Telefon
-• Kein Benutzerkonto für Analysen erforderlich
-• Dauerhaft kostenlos: Der Kernscanner bleibt ohne Paywall
-• Speziell für moderne KI-Angriffe entwickelt, nicht nur ein einfacher Spamfilter
-• Verständliche Erklärung aller Warnsignale auf einen Blick
+• Die Prüfung läuft auf Ihrem Handy. Was Sie einfügen oder scannen, wird nicht zur Analyse hochgeladen.
+• Kein Konto zum Scannen nötig
+• Der Grundscanner ist kostenlos
 
-DIE WICHTIGSTEN FUNKTIONEN
-• Text-Scan: Fügen Sie eine Nachricht ein und erhalten Sie ein sofortiges Ergebnis (Sicher, Verdächtig, Wahrscheinlicher Betrug) inklusive Vertrauensindex und hervorgehobenen Alarmzeichen.
-• Live Shield: Diskrete Hintergrundprüfung von Benachrichtigungen aus Messages, WhatsApp, Signal, Telegram, Gmail, Outlook, Instagram und Messenger direkt auf dem Gerät. Sofortiger Alarm bei Betrugsversuchen. Standardmäßig deaktiviert – Sie entscheiden, welche Apps überwacht werden.
-• Screenshot-Scan: Teilen Sie Screenshots zweifelhafter E-Mails; per OCR-Texterkennung wird der Inhalt lokal analysiert.
-• Sprachnachrichten-Scan: Importieren oder nehmen Sie Sprachnachrichten auf; die Erkennung sucht gezielt nach KI-Stimmklon-Mustern.
-• Link- & URL-Schutz: Untersucht verdächtige Links in einer isolierten Umgebung, noch bevor sich Ihr Webbrowser öffnet.
-• Schnelle Zwischenablage: Kopieren Sie einen verdächtigen Link oder Zahlungsaufforderungen für eine Ein-Klick-Überprüfung.
-• Notfall-Leitfaden: Falls Sie geantwortet, geklickt oder gezahlt haben – strukturierte Schritte passend zum jeweiligen Betrugstyp.
-• Offizielle Meldestellen: Direkte Links zu Verbraucherzentralen und Behörden.
-• PDF-Vorfallbericht (Premium): Detaillierte Dokumentation für Banken, Versicherungen oder die Polizei.
-• Pflege-Modus: Große Schrift (24pt+), vereinfachter Ein-Knopf-Ablauf und Schnellwahltaste für Angehörige.
-• Familienschutz: Sichere Verifizierungslinks gegen gefälschte Sprachnachrichten aus dem Bekanntenkreis.
-• Lokaler Verlauf: Ihre letzten 50 Überprüfungen verbleiben sicher und löschbar auf Ihrem Smartphone.
+FUNKTIONEN
+• Text-Scan: Nachricht einfügen und ein Ergebnis erhalten (Unbedenklich, Verdächtig oder Wahrscheinlich Betrug) mit Konfidenzwert und markierten Warnzeichen.
+• Live Shield (optional, standardmäßig aus): prüft mit Android-Benachrichtigungszugriff die Benachrichtigungen der von Ihnen gewählten Messenger auf Ihrem Gerät und zeigt einen Hinweis. Nur markierte Benachrichtigungen werden im Verlauf auf dem Gerät gespeichert.
+• Screenshot-Scan: Texterkennung auf dem Gerät liest den Screenshot für dieselbe Prüfung.
+• Sprachnachrichten-Scan: Spracherkennung auf dem Gerät wandelt die Nachricht in Text um, der auf typische Betrugsmaschen geprüft wird.
+• Link-Scan und Prüfung vor dem Klick: lädt einen verdächtigen Link in einem abgesicherten In-App-Browser (die Seite wird aus dem Internet geladen) und prüft ihn, oder prüft einen angetippten Link, bevor Ihr Browser öffnet.
+• Hilfe-Checkliste: nächste Schritte, wenn Sie geantwortet, geklickt oder bezahlt haben.
+• An Behörden melden: Links zu den offiziellen Meldeseiten von Stellen wie FTC, IC3, BBB, Action Fraud (UK), Scamwatch (AU) und dem Canadian Anti-Fraud Centre, passend zu Ihrer Region. Die Meldung reichen Sie selbst auf deren Website ein.
+• Vorfallbericht-PDF und Beweis-ZIP (Premium): Scan-Details für Bank oder Polizei exportieren.
+• Care-Modus: größere Schrift, einfacher Ablauf, vorgelesene Ergebnisse, Familie anrufen.
+• Familien-Pod (Familien-Abo, Anmeldung nötig): markierte Nachrichten mit eingeladenen Familienmitgliedern teilen. Geteilt wird ein kurzer Auszug ohne Links, E-Mail-Adressen und Telefonnummern.
+• Vertrauenskontakt-Prüfung (Familien-Abo): ein signierter „Ich bin es wirklich“-Link für die Familie.
+• Wöchentliche Familien-Übersicht (Familien-Abo): eine wöchentliche Benachrichtigung über das, was Ihr Pod geteilt hat.
+• Scan-Verlauf: nur auf Ihrem Gerät gespeichert, jederzeit löschbar.
 
-SO FUNKTIONIERT ES
-1. Fügen Sie Text ein, teilen Sie einen Screenshot, importieren Sie ein Audio oder aktivieren Sie Live Shield.
-2. Die lokale KI (Gemma 4) analysiert den Inhalt absolut vertraulich auf Ihrem Gerät.
-3. Sie erhalten eine klare Einschätzung, gefundene Auffälligkeiten und empfohlene Sofortmaßnahmen.
+DATENSCHUTZ
+• Die Prüfung erfolgt auf Ihrem Gerät; gescannte Inhalte werden nicht zur Analyse hochgeladen.
+• Inhalte verlassen Ihr Handy nur, wenn Sie es wählen: beim Teilen mit Ihrem Familien-Pod, beim Melden an den Community-Feed (gekürzter Auszug ohne persönliche Angaben) oder beim Senden von Feedback.
+• Die App zeigt Werbung (außer für Premium) und nutzt Firebase für Absturzberichte, Analysen, Anmeldung und Familienfunktionen. Details in der Datenschutzerklärung.
 
-Ihre Nachrichten verlassen niemals Ihr Smartphone. Wir können Ihre Inhalte technisch nicht einsehen.
+BERECHTIGUNGEN
+Benachrichtigungen (Hinweise), Benachrichtigungszugriff (nur Live Shield), Mikrofon (nur beim Aufnehmen einer Sprachnachricht), Kamera (nur zum Scannen eines Familien-QR-Codes), Fotos und Audiodateien (nur die gewählte Datei) und Internet (KI-Modell-Download, Link-Scans, Werbung und Firebase). Keine Berechtigungen für SMS, Kontakte, Anrufliste oder Bedienungshilfen.
 
-DATENSCHUTZ AN ERSTER STELLE
-• Keine Cloud-Verarbeitung: Alle Analysen finden lokal statt
-• Keine Registrierung oder Anmeldung erforderlich
-• Keine Speicherung von Nachrichteninhalten
-• Vollständige Kontrolle über Ihre Daten
+KOSTENLOS, PREMIUM OPTIONAL
+Grundscanner, Betrugs-Bibliothek, Care-Modus und Live Shield für bis zu 3 Apps sind kostenlos. Premium (Abo) bietet Vorfallbericht-PDF, Beweis-ZIP, Live Shield für alle Apps und keine Werbung. Das Familien-Abo gilt für bis zu 8 Mitglieder und enthält Wochenübersicht und Vertrauenskontakt-Prüfung. Abos verlängern sich automatisch, bis sie in Google Play gekündigt werden.
 
-Schützen Sie sich vor Betrug mit ScamRadar.
+ScamRadar ist eine unabhängige App. Sie ist keine Behörden-App und steht in keiner Verbindung zu Behörden, Banken oder den oben genannten Organisationen und wird von ihnen nicht unterstützt.

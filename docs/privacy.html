@@ -133,14 +133,14 @@
     <div class="container">
         <a href="index.html" class="back-link">&larr; Back to ScamRadar</a>
         <h1>Privacy Policy</h1>
-        <p>Last updated: July 13, 2026 (rev. 6)</p>
+        <p>Last updated: December 7, 2026 (rev. 7)</p>
     </div>
 </div>
 
 <div class="container content">
 
 <div class="highlight">
-    <strong>Our fundamental promise: your messages never leave your phone.</strong> All scam detection and analysis is performed locally on your device. Your text messages, emails, voicemails, and screenshots are never transmitted to any external server. Community reports are fully anonymized before submission — no personal data or full message content ever leaves your device.
+    <strong>Our fundamental promise: scam checks run on your phone.</strong> All scam detection and analysis is performed locally on your device, and what you scan is not uploaded for analysis. Content leaves your device only when you choose to share it: a Family pod share or a community scam report sends a short excerpt (up to 280 characters) with links, email addresses, phone numbers and long numbers removed, and feedback you send by email goes to the developer. Link scans load the page you check from the internet.
 </div>
 
 <h2>Introduction</h2>
@@ -195,12 +195,17 @@
     <li><strong>Family data:</strong> Family group data in Firestore contains your account ID, a member label, a live subscription-active flag (organizer only), and redacted verdict summaries — no full messages.</li>
 </ul>
 
+<h2>Deleting Your Account</h2>
+<p>You can delete your ScamRadar account at any time in the app: <strong>Settings &rarr; Account &rarr; Delete account</strong>. This deletes your sign-in account (Firebase Authentication) and removes your Family pod membership, including the member label you chose and your trusted-contact verifier entry. If you host a Family pod, the pod is marked inactive for its members. Items you already shared with a Family pod (short redacted excerpts that carry only a member label) stay visible to the remaining pod members until the pod is removed. Community scam reports are not linked to your account, so they are not affected by account deletion.</p>
+<p>If you can no longer open the app, email <a href="mailto:charles.h.hartmann1@gmail.com">charles.h.hartmann1@gmail.com</a> from the address on your account with the subject "Delete my ScamRadar account" and we will delete it within 30 days. See <a href="delete-account.html">how to delete your account</a>.</p>
+<p>Scan history, preferences and the AI model are stored only on your phone; clear them in the app or by uninstalling ScamRadar.</p>
+
 <h2>Advertising</h2>
 <p>ScamRadar uses <strong>Google AdMob</strong> to display advertisements. AdMob may collect device identifiers and usage data to serve personalized or non-personalized ads. This is governed by <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</p>
 <p>We display three ad formats:</p>
 <ul>
     <li><strong>Banner ad</strong> &mdash; anchored to the bottom of the app and visible on browse screens (Library, History, Settings).</li>
-    <li><strong>Interstitial ad</strong> &mdash; a full-screen ad shown after every 3rd scan result is viewed (never before or during a scan).</li>
+    <li><strong>Interstitial ad</strong> &mdash; a full-screen ad shown at most after every 3rd completed scan and no more than once every 3 minutes, never during a scan and never in front of a &ldquo;Likely Scam&rdquo; warning.</li>
     <li><strong>Native ad</strong> &mdash; an in-feed ad styled to match the Scam Library grid layout.</li>
 </ul>
 <p>You may see a consent prompt regarding ad personalization as required by applicable law (e.g., GDPR, CCPA).</p>
@@ -281,7 +286,7 @@
 <p><strong>We never request:</strong> SMS access, contacts, location, or call logs.</p>
 
 <h3>Live Shield and Notification Access</h3>
-<p>If you enable Live Shield, ScamRadar uses Android's Notification Listener API to read the text of incoming notifications (for example, messaging-app previews) <strong>entirely on-device</strong>, so it can flag likely scams in real time. Notification content is processed locally by the on-device model, is never transmitted off your device, and is not stored beyond what's needed to show you the Live Shield alert and, if you choose to keep it, your local scan history. Live Shield is off by default and only activates after you explicitly grant notification access; you can revoke access at any time from Android Settings &rarr; Notification access, which immediately stops ScamRadar from receiving notification content.</p>
+<p>If you enable Live Shield, ScamRadar uses Android's Notification Listener API to read the text of incoming notifications (for example, messaging-app previews) <strong>entirely on-device</strong>, so it can flag likely scams in real time. Notification content is processed locally by the on-device model, is never transmitted off your device, and is not stored except that notifications flagged as suspicious are saved in your on-device scan history (which you can clear at any time) so you can review the alert. Live Shield is off by default and only activates after you explicitly grant notification access; you can revoke access at any time from Android Settings &rarr; Notification access, which immediately stops ScamRadar from receiving notification content.</p>
 
 <p>All runtime permissions are requested in-context with a plain-language explanation of why the permission is needed.</p>
 
@@ -366,6 +371,7 @@
 
 <h2>Contact</h2>
 <p>If you have questions or concerns about this Privacy Policy or ScamRadar's data practices:</p>
+<p><strong>Email:</strong> <a href="mailto:charles.h.hartmann1@gmail.com">charles.h.hartmann1@gmail.com</a></p>
 <p><strong>GitHub:</strong> <a href="https://github.com/chartmann1590/ScamRadar/issues" target="_blank">https://github.com/chartmann1590/ScamRadar/issues</a></p>
 <p>We will respond to all privacy-related inquiries within 30 days.</p>
 
@@ -378,12 +384,12 @@
     <li><strong>Data collected:</strong> Anonymous app interaction events (scan started/completed, feature usage), crash reports, and anonymous app performance traces (no message content). Community scam reports keyed to an on-device random ID (sanitized, no personal data). If you create a Family pod account: your email address (or Google account name/email/photo), used only for sign-in and Family pod membership. Advertising ID (for AdMob ad serving; can be opted out of via Android Settings &rarr; Ads).</li>
     <li><strong>Data shared:</strong> Advertising ID only, shared with Google/AdMob for ad serving. No other data is shared.</li>
     <li><strong>Data encrypted in transit:</strong> Yes (Firebase default, AdMob HTTPS)</li>
-    <li><strong>User can request deletion:</strong> Yes (in-app or by clearing app data)</li>
+    <li><strong>User can request deletion:</strong> Yes. Delete your account in the app (Settings &rarr; Account &rarr; Delete account) or see <a href="delete-account.html">how to delete your account</a>.</li>
     <li><strong>Message content:</strong> Not collected, not shared, not stored on any server</li>
     <li><strong>Notification content (Live Shield):</strong> Processed entirely on-device when Live Shield is enabled; not collected, not shared, not stored on any server</li>
 </ul>
 
-    <p style="margin-top: 40px; color: #94A3B8; font-size: 13px;">This privacy policy is effective as of July 12, 2026 (rev. 5).</p>
+    <p style="margin-top: 40px; color: #94A3B8; font-size: 13px;">This privacy policy is effective as of December 7, 2026 (rev. 7).</p>
 
 </div>
 

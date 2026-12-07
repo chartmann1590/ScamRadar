@@ -1,39 +1,37 @@
-Incolla. Controlla. Non farti truffare.
+Incolla. Controlla. Pensaci prima di rispondere.
 
-ScamRadar è un'intelligenza artificiale gratuita che opera direttamente sul tuo dispositivo e ti dice in pochi secondi se un SMS, un'e-mail, un messaggio vocale o un link sospetto è una truffa, spiegandoti chiaramente il perché.
+ScamRadar usa un modello di IA sul tuo dispositivo per aiutarti a capire se un SMS, un'e-mail, un messaggio vocale o un link sospetto sembra una truffa, e ti spiega i segnali di allarme.
 
-Le truffe generate dall'IA sono aumentate del 1.210% e il phishing con clonazione della voce del 1.633%. Meriti una seconda opinione affidabile e più veloce dei truffatori.
+ScamRadar offre un secondo parere automatico e può sbagliare: usa anche il tuo giudizio e contatta l'azienda o la persona tramite un numero o un sito di cui già ti fidi.
 
 PERCHÉ SCAMRADAR
-• 100% sul dispositivo: i tuoi messaggi non lasciano mai il telefono
-• Nessun account richiesto per effettuare le scansioni
-• Gratuito per sempre: il motore di scansione principale non è a pagamento
-• Progettato per le nuove truffe basate su IA, non un semplice filtro antispam
-• Spiega i segnali di allarme in modo chiaro e immediato
+• Il controllo avviene sul telefono. Ciò che incolli o scansioni non viene caricato per l'analisi.
+• Nessun account necessario per scansionare
+• Lo scanner di base è gratuito
 
-FUNZIONALITÀ PRINCIPALI
-• Scansione Testo: Incolla un messaggio per ottenere un verdetto immediato (Sicuro, Sospetto, Probabile Truffa) con punteggio di affidabilità e segnali d'allarme evidenziati.
-• Live Shield: Scansione discreta in background delle notifiche di Messaggi, WhatsApp, Signal, Telegram, Gmail, Outlook, Instagram e Messenger. Allerta istantanea se arriva un contenuto pericoloso. Disattivato per impostazione predefinita; scegli tu quali app proteggere.
-• Scansione Screenshot: Condividi lo screenshot di un'e-mail sospetta; la lettura OCR lo analizza all'istante.
-• Messaggi Vocali: Importa o registra un vocale; l'algoritmo rileva le tracce di voci clonate con IA.
-• Analizzatore URL: Esamina link sconosciuti in un ambiente protetto prima che si aprano nel browser.
-• Avviso Appunti: Copiando richieste di denaro o link dubbi, ricevi subito un invito alla verifica con un tocco.
-• Guida d'Emergenza: Se hai risposto, cliccato o pagato, segui i passaggi mirati per limitare i danni.
-• Rapporto Ufficiale in PDF (Premium): Crea un fascicolo di prove per contestazioni bancarie o denunce.
-• Modalità Assistita: Testo ingrandito (24pt+), flusso semplificato a pulsante unico e chiamata rapida ai familiari.
-• Verifica Contatti di Famiglia: Link con firma sicura per verificare chi sta parlando ed evitare il raggiro della voce clonata.
-• Cronologia Locale: Le ultime 50 verifiche restano riservate sul tuo smartphone e possono essere cancellate in qualsiasi momento.
+COSA PUOI FARE
+• Controllo testo: incolla un messaggio per un risultato (Sembra sicuro, Sospetto o Probabile truffa) con livello di confidenza e segnali evidenziati.
+• Live Shield (facoltativo, disattivato di default): con l'accesso alle notifiche di Android controlla sul telefono le notifiche delle app di messaggistica che scegli e mostra un avviso. Solo le notifiche segnalate vengono salvate, nella cronologia sul dispositivo.
+• Screenshot: il riconoscimento del testo sul dispositivo lo legge per lo stesso controllo.
+• Messaggi vocali: il riconoscimento vocale sul dispositivo li trascrive e il testo viene controllato.
+• Controllo link: apre un link sospetto in un browser interno protetto (la pagina viene caricata da Internet) e lo controlla, oppure controlla un link toccato prima che si apra il browser.
+• Checklist di recupero: i passi da seguire se hai risposto, cliccato o pagato.
+• Segnala alle autorità: link ai siti ufficiali di segnalazione di enti come FTC, IC3, Action Fraud (UK), Scamwatch (AU) e Canadian Anti-Fraud Centre, in base alla tua regione. La segnalazione la fai tu sul loro sito.
+• Report PDF e ZIP delle prove (Premium): esporta i dettagli per la banca o la polizia.
+• Modalità Care: testo più grande, flusso semplice, risultati letti ad alta voce, pulsante per chiamare un familiare.
+• Gruppo famiglia (piano Famiglia, accesso richiesto): condividi un messaggio segnalato con i familiari invitati. Si condivide un breve estratto senza link, e-mail o numeri.
+• Riepilogo settimanale e verifica del contatto fidato (piano Famiglia).
+• Cronologia: salvata solo sul telefono, eliminabile in qualsiasi momento.
 
-COME FUNZIONA
-1. Incolla un testo, condividi uno screenshot, carica un audio o attiva Live Shield.
-2. L'IA locale (Gemma 4) analizza i contenuti in totale privacy.
-3. Ricevi un verdetto chiaro e le istruzioni pratiche.
+PRIVACY
+• Il controllo avviene sul dispositivo; i contenuti scansionati non vengono caricati per l'analisi.
+• I contenuti lasciano il telefono solo se lo scegli tu: condivisione con il gruppo famiglia, segnalazione alla community (breve estratto senza dati personali) o invio di un feedback.
+• L'app mostra annunci (tranne Premium) e usa Firebase per report sugli arresti anomali, statistiche, accesso e funzioni famiglia. Vedi l'informativa sulla privacy.
 
-I tuoi messaggi non lasciano mai il tuo telefono. Non possiamo leggere ciò che incolli.
+AUTORIZZAZIONI
+Notifiche, accesso alle notifiche (solo Live Shield), microfono (solo per registrare un vocale), fotocamera (solo per il codice QR famiglia), foto e file audio (solo il file scelto) e Internet. Nessuna autorizzazione per SMS, contatti, registro chiamate o accessibilità.
 
-MASSIMA RISERVATEZZA
-• Nessun'elaborazione su cloud: tutto avviene sul tuo telefono
-• Nessuna registrazione o login necessario
-• Nessuna registrazione dei messaggi
+GRATIS, PREMIUM FACOLTATIVO
+Scanner di base, libreria, modalità Care e Live Shield per 3 app sono gratuiti. Premium (abbonamento) aggiunge report PDF, ZIP delle prove, Live Shield per tutte le app e rimuove gli annunci. Il piano Famiglia copre fino a 8 membri. Gli abbonamenti si rinnovano automaticamente finché non li annulli su Google Play.
 
-Proteggiti dalle truffe online con ScamRadar.
+ScamRadar è un'app indipendente. Non è un'app governativa e non è affiliata né approvata da enti pubblici, banche o dalle organizzazioni citate.

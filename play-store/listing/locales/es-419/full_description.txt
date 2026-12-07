@@ -1,48 +1,39 @@
-Pégalo. Compruébalo. No caigas en la trampa.
+Pégalo. Revísalo. Piénsalo antes de responder.
 
-ScamRadar es una IA gratuita que funciona directamente en tu dispositivo y te dice en segundos si un mensaje de texto, correo, mensaje de voz o enlace sospechoso es una estafa, explicando el motivo con total claridad.
+ScamRadar usa un modelo de IA en tu dispositivo para ayudarte a saber si un mensaje, correo, mensaje de voz o enlace sospechoso parece una estafa, y te explica las señales de alerta.
 
-Las estafas generadas por IA aumentaron un 1.210% en 2025 y la clonación de voz creció un 1.633%. Mereces una segunda opinión más rápida e inteligente.
+ScamRadar da una segunda opinión automática. Puede equivocarse: usa también tu criterio y contacta a la empresa o persona por un número o sitio web en el que ya confíes.
 
 POR QUÉ SCAMRADAR
-• 100% en el dispositivo: tus mensajes nunca salen de tu teléfono
-• Sin cuenta obligatoria para escanear
-• Gratis para siempre: el escáner principal nunca tendrá muros de pago
-• Creado específicamente para estafas de IA modernas, no simples filtros de spam
-• Explica las señales de alerta en lenguaje claro y comprensible
+• La revisión se hace en tu teléfono. Lo que pegas o escaneas no se sube para analizarlo.
+• No necesitas cuenta para escanear
+• El escáner básico es gratis
+• Explica las señales de alerta con palabras sencillas
 
 QUÉ PUEDES HACER
-• Escaneo de Texto: Pega un mensaje y obtén un veredicto instantáneo (Parece Seguro, Sospechoso, Probable Estafa) con puntuación de confianza y señales de alerta destacadas.
-• Live Shield: Escaneo ambiental en el dispositivo de notificaciones de Mensajes, WhatsApp, Signal, Telegram, Gmail, Outlook, Instagram y Messenger. Alerta inmediata ante amenazas. Desactivado por defecto; tú eliges las apps.
-• Captura de Pantalla: Comparte una captura de un correo dudoso; el reconocimiento OCR lo analiza con el mismo clasificador seguro.
-• Mensajes de Voz: Importa o graba un audio; el reconocimiento de voz analiza patrones de clonación de voz por IA.
-• Escáner de Enlaces: Analiza URLs sospechosas en un visor protegido antes de que abras el navegador web.
-• Acceso Rápido del Portapapeles: Copia un enlace o mención de transferencias ("Zelle", "tarjeta de regalo") para revisarlo al instante.
-• Guía de Recuperación: Si respondiste, hiciste clic o pagaste, dispones de una lista de pasos según el tipo de estafa.
-• Denuncias Oficiales: Enlaces directos a entidades regulatorias y de protección al consumidor según tu región.
-• Reporte de Incidentes en PDF (Premium): Exporta documentación para disputas bancarias y denuncias policiales.
-• Modo Cuidado: Texto grande (24pt+), flujo simplificado de un botón y botón de emergencia familiar.
-• Verificación de Contacto Seguro (Familia): Enlaces firmados para confirmar la identidad de tus familiares ante clonación de voz.
-• Biblioteca de Estafas: Explora los fraudes y tácticas más comunes.
-• Historial Local: Tus últimos análisis guardados únicamente en tu teléfono. Búsqueda, filtros y eliminación total.
+• Revisar texto: pega un mensaje y recibe un resultado (Parece seguro, Sospechoso o Probable estafa) con nivel de confianza y señales resaltadas.
+• Live Shield (opcional, desactivado por defecto): con el acceso a notificaciones de Android, revisa en tu teléfono las notificaciones de las apps de mensajería que elijas y muestra una alerta. Solo las notificaciones marcadas se guardan, en el historial del dispositivo.
+• Captura de pantalla: el reconocimiento de texto en el dispositivo la lee para la misma revisión.
+• Mensaje de voz: el reconocimiento de voz en el dispositivo lo convierte en texto y se revisa en busca de guiones de estafa comunes.
+• Revisión de enlaces: abre un enlace sospechoso en un navegador interno protegido (la página se carga desde internet) y lo revisa, o revisa un enlace tocado antes de abrir tu navegador.
+• Lista de recuperación: próximos pasos si respondiste, hiciste clic o pagaste.
+• Denunciar a las autoridades: enlaces a los sitios oficiales de denuncia de organismos como FTC, IC3, BBB, Action Fraud (Reino Unido), Scamwatch (Australia) y el Canadian Anti-Fraud Centre, según tu región. Tú haces la denuncia en su sitio.
+• Informe PDF y ZIP de evidencia (Premium): exporta los datos del escaneo para tu banco o la policía.
+• Modo Cuidado: letra más grande, flujo de un botón, resultados en voz alta y botón para llamar a un familiar.
+• Grupo familiar (plan Familiar, requiere iniciar sesión): comparte un mensaje marcado con familiares que invites. Se comparte un extracto corto sin enlaces, correos ni teléfonos.
+• Verificación de contacto de confianza (plan Familiar): un enlace firmado "soy yo de verdad" que tu familia puede comprobar.
+• Resumen semanal familiar (plan Familiar): una notificación semanal con lo que compartió tu grupo.
+• Historial: guardado solo en tu teléfono; bórralo cuando quieras.
 
-CÓMO FUNCIONA
-1. Pega un texto, comparte una captura, importa un audio o activa Live Shield.
-2. La IA en el dispositivo (Gemma 4) lo analiza de forma 100% privada.
-3. Recibe un veredicto claro con alertas y pasos recomendados.
-
-Tus mensajes nunca salen de tu teléfono. Es técnicamente imposible que leamos lo que pegas.
-
-PRIVACIDAD ANTE TODO
-• Sin procesamiento en la nube: todo el análisis se ejecuta localmente
-• Sin necesidad de cuenta para escanear
-• Sin registro de mensajes: el contenido jamás se almacena en servidores externos
-• Historial exclusivamente local
+PRIVACIDAD
+• La revisión se hace en tu dispositivo; el contenido escaneado no se sube para analizarlo.
+• El contenido sale de tu teléfono solo si tú lo eliges: al compartir con tu grupo familiar, al reportar una estafa a la comunidad (extracto corto sin datos personales) o al enviar comentarios.
+• La app muestra anuncios (salvo con Premium) y usa Firebase para informes de fallos, analítica, inicio de sesión y funciones familiares. Consulta la política de privacidad.
 
 PERMISOS
-Notificaciones (para mostrar alertas), acceso a notificaciones (solo si activas Live Shield), micrófono (solo para grabar audios de prueba) y almacenamiento (solo al seleccionar archivos). Nunca solicitamos acceso a SMS, contactos ni registros de llamadas.
+Notificaciones (alertas), acceso a notificaciones (solo Live Shield), micrófono (solo al grabar un mensaje de voz), cámara (solo para escanear un código QR familiar), fotos y audios (solo el archivo que elijas) e internet (descarga del modelo de IA, revisión de enlaces, anuncios y Firebase). No pide permisos de SMS, contactos, registro de llamadas ni accesibilidad.
 
-GRATIS PARA SIEMPRE + OPCIÓN PREMIUM
-El escáner principal es completamente gratuito. La suscripción opcional añade reportes formales en PDF, mayor cobertura de protección y elimina anuncios.
+GRATIS, CON PREMIUM OPCIONAL
+El escáner básico, la biblioteca, el Modo Cuidado y Live Shield para hasta 3 apps son gratis. Premium (suscripción) agrega el informe PDF, el ZIP de evidencia, Live Shield para todas las apps y quita los anuncios. El plan Familiar cubre hasta 8 miembros y agrega el resumen semanal y la verificación de contactos. Las suscripciones se renuevan automáticamente hasta que las canceles en Google Play.
 
-No te dejes engañar. Protege tu tranquilidad con ScamRadar.
+ScamRadar es una app independiente. No es una app del gobierno y no está afiliada ni respaldada por ninguna entidad gubernamental, banco u organización mencionada.

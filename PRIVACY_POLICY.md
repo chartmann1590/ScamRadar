@@ -1,6 +1,6 @@
 # ScamRadar Privacy Policy
 
-**Last updated: July 13, 2026 (rev. 6)**
+**Last updated: December 7, 2026 (rev. 7)**
 
 ---
 
@@ -8,7 +8,7 @@
 
 ScamRadar ("we," "our," or "the App") is committed to protecting your privacy. This Privacy Policy explains how ScamRadar handles your information when you use our Android application.
 
-Our fundamental promise: **your messages never leave your phone.** Community reports are fully anonymized before submission — no personal data or full message content ever leaves your device.
+Our fundamental promise: **scam checks run on your phone.** What you scan is not uploaded for analysis. Content leaves your device only when you choose to share it: a Family pod share or a community scam report sends a short excerpt (up to 280 characters) with links, email addresses, phone numbers and long numbers removed, and feedback you send by email goes to the developer.
 
 ---
 
@@ -73,6 +73,14 @@ ScamRadar offers optional family protection features, which require creating an 
 - **Camera usage:** Camera is used solely for scanning QR codes to join a family group. No photos or video are recorded or stored.
 - **Family data:** Family group data in Firestore contains your account ID, a member label, a live subscription-active flag (organizer only), and redacted verdict summaries — no full messages.
 
+### Deleting Your Account
+
+You can delete your ScamRadar account at any time in the app: **Settings → Account → Delete account**. This deletes your sign-in account (Firebase Authentication) and removes your Family pod membership, including the member label you chose and your trusted-contact verifier entry. If you host a Family pod, the pod is marked inactive for its members. Items you already shared with a Family pod (short redacted excerpts that carry only a member label) stay visible to the remaining pod members until the pod is removed. Community scam reports are not linked to your account, so they are not affected by account deletion.
+
+If you can no longer open the app, email charles.h.hartmann1@gmail.com from the address on your account with the subject "Delete my ScamRadar account" and we will delete it within 30 days. More details: https://chartmann1590.github.io/ScamRadar/delete-account.html
+
+Scan history, preferences and the AI model are stored only on your phone; clear them in the app or by uninstalling ScamRadar.
+
 ### Advertising Data
 
 ScamRadar uses **Google AdMob** to display advertisements. AdMob may collect device identifiers and usage data to serve personalized or non-personalized ads. This is governed by [Google's Privacy Policy](https://policies.google.com/privacy).
@@ -80,7 +88,7 @@ ScamRadar uses **Google AdMob** to display advertisements. AdMob may collect dev
 We display three ad formats:
 
 - **Banner ad** — anchored to the bottom of the app and visible on browse screens (Library, History, Settings).
-- **Interstitial ad** — a full-screen ad shown after every 3rd scan result is viewed (never before or during a scan).
+- **Interstitial ad** — a full-screen ad shown at most after every 3rd completed scan and no more than once every 3 minutes, never during a scan and never in front of a "Likely Scam" warning.
 - **Native ad** — an in-feed ad styled to match the Scam Library grid layout.
 
 You may see a consent prompt regarding ad personalization as required by applicable law (e.g., GDPR, CCPA).
@@ -126,7 +134,7 @@ ScamRadar requests the following permissions:
 
 ### Live Shield and Notification Access
 
-If you enable Live Shield, ScamRadar uses Android's Notification Listener API to read the text of incoming notifications (for example, messaging-app previews) **entirely on-device**, so it can flag likely scams in real time. Notification content is processed locally by the on-device model, is never transmitted off your device, and is not stored beyond what's needed to show you the Live Shield alert and, if you choose to keep it, your local scan history. Live Shield is off by default and only activates after you explicitly grant notification access; you can revoke access at any time from Android Settings → Notification access, which immediately stops ScamRadar from receiving notification content.
+If you enable Live Shield, ScamRadar uses Android's Notification Listener API to read the text of incoming notifications (for example, messaging-app previews) **entirely on-device**, so it can flag likely scams in real time. Notification content is processed locally by the on-device model, is never transmitted off your device, and is not stored except that notifications flagged as suspicious are saved in your on-device scan history (which you can clear at any time) so you can review the alert. Live Shield is off by default and only activates after you explicitly grant notification access; you can revoke access at any time from Android Settings → Notification access, which immediately stops ScamRadar from receiving notification content.
 
 All runtime permissions are requested in-context with a plain-language explanation of why the permission is needed.
 
@@ -218,6 +226,7 @@ Continued use of the app after changes constitutes acceptance of the updated pol
 
 If you have questions or concerns about this Privacy Policy or ScamRadar's data practices, please contact us:
 
+- **Email:** charles.h.hartmann1@gmail.com
 - **GitHub:** [https://github.com/chartmann1590/ScamRadar/issues](https://github.com/chartmann1590/ScamRadar/issues)
 
 We will respond to all privacy-related inquiries within 30 days.
@@ -243,4 +252,4 @@ As declared in our Google Play Data Safety form:
 
 ---
 
-*This privacy policy is effective as of July 13, 2026 (rev. 6).*
+*This privacy policy is effective as of December 7, 2026 (rev. 7).*

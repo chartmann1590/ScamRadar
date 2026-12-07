@@ -1,41 +1,37 @@
-Cole. Verifique. Não caia no golpe.
+Cole. Verifique. Pense antes de responder.
 
-O ScamRadar é uma IA gratuita que funciona diretamente no seu celular e informa em segundos se um SMS, e-mail, mensagem de voz ou link suspeito é golpe, explicando os motivos em detalhes.
+O ScamRadar usa um modelo de IA no seu celular para ajudar você a saber se um SMS, e-mail, mensagem de voz ou link suspeito parece golpe, e explica os sinais de alerta.
 
-Golpes com IA aumentaram 1.210% e clonagem de voz por inteligência artificial cresceu 1.633%. Você precisa de uma verificação rápida e confiável.
+O ScamRadar dá uma segunda opinião automática e pode errar: use também seu julgamento e fale com a empresa ou pessoa por um número ou site em que você já confia.
 
-POR QUE USAR O SCAMRADAR
-• 100% no celular: suas mensagens nunca saem do seu aparelho
-• Sem necessidade de criar conta
-• Grátis para sempre: o verificador principal nunca terá cobrança
-• Feito sob medida para golpes modernos de IA, superando filtros comuns de spam
-• Alertas claros explicando os sinais de perigo
+POR QUE O SCAMRADAR
+• A verificação acontece no seu celular. O que você cola ou escaneia não é enviado para análise.
+• Não precisa de conta para escanear
+• O verificador básico é grátis
 
 O QUE VOCÊ PODE FAZER
-• Verificação de Texto: Cole mensagens para veredicto na hora (Parece Seguro, Suspeito, Provável Golpe) com índice de certeza e alertas em destaque.
-• Live Shield: Monitoramento discreto no celular para notificações do WhatsApp, Mensagens, Signal, Telegram, Gmail, Outlook, Instagram e Messenger. Aviso imediato ao receber algo perigoso. Desativado por padrão; você escolhe os apps.
-• Verificação de Capturas de Tela: Compartilhe prints de e-mails duvidosos para leitura OCR local.
-• Mensagens de Voz: Envie ou grave áudios; o sistema identifica padrões comuns de clonagem de voz por IA.
-• Verificador de Links e URLs: Avalia links duvidosos em ambiente seguro antes de abrir seu navegador.
-• Alerta da Área de Transferência: Ao copiar dados de pagamentos ("Pix", "transferência", links), receba um aviso para checar em um toque.
-• Guia de Recuperação: Caso tenha clicado ou feito pagamento, siga passos práticos para minimizar danos.
-• Denúncias Oficiais: Links rápidos para órgãos de proteção e segurança ao consumidor.
-• Relatório de Incidentes em PDF (Premium): Documentação pronta para bancos e boletins de ocorrência.
-• Modo Cuidado: Letras ampliadas (24pt+), fluxo simplificado e botão de emergência para contatar parentes.
-• Verificação de Contato Familiar: Links seguros para validar quem está falando e evitar golpes de voz clonada.
-• Histórico Local: Últimas 50 consultas gravadas com privacidade no seu telefone.
+• Verificar texto: cole uma mensagem e receba um resultado (Parece seguro, Suspeito ou Provável golpe) com nível de confiança e sinais destacados.
+• Live Shield (opcional, desativado por padrão): com o acesso a notificações do Android, verifica no celular as notificações dos apps de mensagem que você escolher e mostra um alerta. Só as notificações sinalizadas são salvas, no histórico do aparelho.
+• Captura de tela: o reconhecimento de texto no aparelho lê a imagem para a mesma verificação.
+• Mensagem de voz: o reconhecimento de fala no aparelho transcreve o áudio e o texto é verificado.
+• Verificação de links: abre um link suspeito em um navegador interno protegido (a página é carregada da internet) e verifica, ou verifica um link tocado antes de abrir o navegador.
+• Checklist de recuperação: próximos passos se você respondeu, clicou ou pagou.
+• Denunciar às autoridades: links para os sites oficiais de denúncia de órgãos como FTC, IC3, Action Fraud (Reino Unido), Scamwatch (Austrália) e Canadian Anti-Fraud Centre, conforme sua região. Você faz a denúncia no site deles.
+• Relatório PDF e ZIP de provas (Premium): exporte os detalhes para o banco ou a polícia.
+• Modo Cuidado: letra maior, fluxo simples, resultado falado e botão para ligar para a família.
+• Grupo familiar (plano Família, requer login): compartilhe uma mensagem sinalizada com familiares convidados. É compartilhado um trecho curto sem links, e-mails ou telefones.
+• Resumo semanal e verificação de contato confiável (plano Família).
+• Histórico: salvo só no celular; apague quando quiser.
 
-COMO FUNCIONA
-1. Cole um texto, compartilhe um print, envie um áudio ou ative o Live Shield.
-2. A inteligência artificial local (Gemma 4) analisa tudo com total privacidade.
-3. Receba o veredicto claro, alertas e orientações do que fazer.
+PRIVACIDADE
+• A verificação acontece no aparelho; o conteúdo escaneado não é enviado para análise.
+• O conteúdo só sai do celular se você escolher: compartilhar com o grupo familiar, denunciar um golpe à comunidade (trecho curto sem dados pessoais) ou enviar feedback.
+• O app exibe anúncios (exceto Premium) e usa o Firebase para relatórios de falhas, estatísticas, login e recursos familiares. Veja a política de privacidade.
 
-Suas mensagens nunca saem do seu celular. Não temos acesso ao que você cola.
+PERMISSÕES
+Notificações, acesso a notificações (só Live Shield), microfone (só para gravar uma mensagem de voz), câmera (só para ler o QR code familiar), fotos e áudios (só o arquivo escolhido) e internet. Não pede permissão de SMS, contatos, registro de chamadas nem acessibilidade.
 
-PRIVACIDADE TOTAL
-• Sem envio para a nuvem: todo o processamento ocorre no próprio celular
-• Não exige cadastro nem login
-• Conteúdos não são gravados em servidores
-• Histórico 100% no dispositivo
+GRÁTIS, COM PREMIUM OPCIONAL
+O verificador básico, a biblioteca, o Modo Cuidado e o Live Shield para 3 apps são grátis. O Premium (assinatura) adiciona o relatório PDF, o ZIP de provas, Live Shield para todos os apps e remove anúncios. O plano Família cobre até 8 membros. As assinaturas renovam automaticamente até serem canceladas no Google Play.
 
-Evite fraudes e proteja sua família com o ScamRadar.
+O ScamRadar é um app independente. Não é um app do governo e não tem vínculo nem aprovação de órgãos públicos, bancos ou das organizações citadas.

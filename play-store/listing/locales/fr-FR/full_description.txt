@@ -1,41 +1,37 @@
-Collez. Vérifiez. Évitez les pièges.
+Collez. Vérifiez. Réfléchissez avant de répondre.
 
-ScamRadar est une IA gratuite fonctionnant directement sur votre appareil qui vous indique en quelques secondes si un SMS, un e-mail, un message vocal ou un lien suspect est une arnaque, avec des explications claires.
+ScamRadar utilise un modèle d'IA sur votre appareil pour vous aider à savoir si un SMS, un e-mail, un message vocal ou un lien suspect ressemble à une arnaque, et vous explique les signaux d'alerte.
 
-Les arnaques par IA ont augmenté de 1 210 % en 2025 et le clonage vocal de 1 633 %. Vous méritez un deuxième avis fiable, plus rapide que les fraudeurs.
+ScamRadar donne un second avis automatique. Il peut se tromper : fiez-vous aussi à votre jugement et contactez l'entreprise ou la personne via un numéro ou un site que vous connaissez déjà.
 
 POURQUOI SCAMRADAR
-• 100 % sur l'appareil : vos messages ne quittent jamais votre téléphone
-• Aucun compte requis pour analyser
-• Gratuit pour toujours : le scanner principal reste accessible à tous
-• Conçu pour les arnaques modernes par IA, bien au-delà des filtres antispam classiques
-• Explications claires et détaillées de chaque signal d'alerte
+• L'analyse se fait sur votre téléphone. Ce que vous collez ou scannez n'est pas envoyé pour analyse.
+• Aucun compte nécessaire pour scanner
+• Le scanner de base est gratuit
 
-FONCTIONNALITÉS PRINCIPALES
-• Analyse de SMS : Collez un message pour un verdict immédiat (Sûr, Suspect, Arnaque probable) avec score de confiance et signaux d'alerte mis en évidence.
-• Live Shield : Analyse discrète sur l'appareil des notifications de Messages, WhatsApp, Signal, Telegram, Gmail, Outlook, Instagram et Messenger. Alerte immédiate dès la réception d'un piège. Désactivé par défaut ; vous choisissez les applications.
-• Analyse de capture d'écran : Partagez une capture d'un e-mail douteux ; la reconnaissance optique OCR l'analyse instantanément.
-• Messages vocaux : Importez ou enregistrez un message vocal ; l'IA détecte les indices de voix clonée.
-• Analyseur de liens (URL) : Inspecte les liens suspects dans un environnement sécurisé avant l'ouverture de votre navigateur.
-• Alerte presse-papiers : Copiez un lien ou une demande d'argent pour recevoir une proposition de vérification en un appui.
-• Guide d'urgence : Si vous avez répondu, cliqué ou payé, suivez une liste d'étapes adaptées pour réagir au plus vite.
-• Signalement officiel : Liens préremplis vers les autorités compétentes selon votre région.
-• Rapport d'incident PDF (Premium) : Exportez un dossier complet pour vos réclamations bancaires ou dépôts de plainte.
-• Mode Confort : Texte agrandi (24pt+), interface simplifiée à bouton unique et appel d'urgence familial.
-• Vérification des proches (Famille) : Liens sécurisés pour confirmer l'identité de vos proches face au clonage vocal.
-• Historique local : Vos 50 dernières analyses stockées uniquement sur votre appareil.
+FONCTIONS
+• Analyse de texte : collez un message pour obtenir un résultat (Semble sûr, Suspect ou Arnaque probable) avec un indice de confiance et les signaux d'alerte.
+• Live Shield (facultatif, désactivé par défaut) : avec l'accès aux notifications Android, vérifie sur votre téléphone les notifications des messageries que vous choisissez et affiche une alerte. Seules les notifications signalées sont enregistrées, dans l'historique de l'appareil.
+• Capture d'écran : la reconnaissance de texte sur l'appareil la lit pour la même analyse.
+• Message vocal : la reconnaissance vocale sur l'appareil le transcrit, puis le texte est vérifié.
+• Analyse de lien : ouvre un lien suspect dans un navigateur intégré sécurisé (la page est chargée depuis Internet) et le vérifie, ou vérifie un lien touché avant l'ouverture du navigateur.
+• Liste de récupération : étapes à suivre si vous avez répondu, cliqué ou payé.
+• Signaler aux autorités : liens vers les sites officiels de signalement d'organismes comme la FTC, l'IC3, Action Fraud (R.-U.), Scamwatch (AU) ou le Centre antifraude du Canada, selon votre région. Vous faites le signalement vous-même sur leur site.
+• Rapport PDF et ZIP de preuves (Premium) : exportez les détails pour votre banque ou la police.
+• Mode Care : texte plus grand, parcours simplifié, résultats lus à voix haute, bouton pour appeler un proche.
+• Groupe familial (abonnement Famille, connexion requise) : partagez un message signalé avec les proches invités. Le partage contient un court extrait sans liens, e-mails ni numéros.
+• Résumé hebdomadaire et vérification de contact de confiance (abonnement Famille).
+• Historique : stocké uniquement sur votre téléphone, supprimable à tout moment.
 
-COMMENT ÇA MARCHE
-1. Collez un texte, partagez une capture, importez un audio ou activevez Live Shield.
-2. L'IA locale (Gemma 4) analyse le contenu en toute confidentialité sur votre smartphone.
-3. Obtenez un verdict clair, les pièges repérés et la marche à suivre.
+CONFIDENTIALITÉ
+• L'analyse se fait sur l'appareil ; le contenu analysé n'est pas envoyé pour analyse.
+• Du contenu ne quitte votre téléphone que si vous le choisissez : partage avec votre groupe familial, signalement à la communauté (court extrait sans données personnelles) ou envoi d'un avis.
+• L'application affiche des publicités (sauf Premium) et utilise Firebase pour les rapports de plantage, les statistiques, la connexion et les fonctions familiales. Voir la politique de confidentialité.
 
-Vos messages ne quittent jamais votre téléphone. Nous ne pouvons littéralement pas lire vos contenus.
+AUTORISATIONS
+Notifications, accès aux notifications (Live Shield uniquement), micro (enregistrement d'un message vocal uniquement), caméra (scan d'un code QR familial uniquement), photos et fichiers audio (le fichier choisi uniquement) et Internet. Aucune autorisation SMS, contacts, journal d'appels ou accessibilité.
 
-CONFIDENTIALITÉ TOTALE
-• Aucun traitement cloud : tout se passe sur votre appareil
-• Pas besoin de compte
-• Aucun enregistrement de message
-• Données strictement locales
+GRATUIT, PREMIUM EN OPTION
+Le scanner de base, la bibliothèque, le mode Care et Live Shield pour 3 applis sont gratuits. Premium (abonnement) ajoute le rapport PDF, le ZIP de preuves, Live Shield pour toutes les applis et supprime les publicités. L'abonnement Famille couvre jusqu'à 8 membres. Les abonnements se renouvellent automatiquement jusqu'à résiliation dans Google Play.
 
-Ne vous faites plus piéger. Choisissez ScamRadar.
+ScamRadar est une application indépendante. Ce n'est pas une application gouvernementale et elle n'est affiliée à aucune administration, banque ou organisation citée.
