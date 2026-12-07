@@ -196,6 +196,13 @@ try {
       for (const [imageType, files] of Object.entries(sets)) {
         if (!files.length) continue;
         await pub.edits.images.deleteall({ packageName: PACKAGE_NAME, editId, language: listing.language, imageType });
+        // Other languages fall back to the default listing's graphics, so only
+        // clear any old localized copies there; uploading to every language
+        // trips Play's per-language screenshot limit.
+        if (listing.language !== LISTING_LANGUAGE) {
+          console.log(`Cleared ${imageType} for ${listing.language} (uses ${LISTING_LANGUAGE} graphics).`);
+          continue;
+        }
         for (const file of files) {
           await pub.edits.images.upload({
             packageName: PACKAGE_NAME,
