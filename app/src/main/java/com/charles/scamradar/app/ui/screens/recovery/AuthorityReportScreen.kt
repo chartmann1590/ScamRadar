@@ -91,6 +91,14 @@ fun AuthorityReportScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = "ScamRadar is not a government app and is not affiliated with, endorsed by, " +
+                                "or acting for any government agency or the organizations listed. Each link opens " +
+                                "that organization's own official website, where you file the report yourself.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }

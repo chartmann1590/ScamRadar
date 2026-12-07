@@ -1,8 +1,12 @@
 package com.charles.scamradar.app.ui.screens.urlguard
 
+import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
@@ -57,15 +61,46 @@ class UrlGuardActivity : ComponentActivity() {
                 UrlGuardBody(
                     url = incoming,
                     onOpen = {
-                        val outIntent = Intent(Intent.ACTION_VIEW, Uri.parse(it))
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        outIntent.selector = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_BROWSER)
-                        startActivity(outIntent)
+                        openInBrowser(it)
                         finish()
                     },
                     onCancel = { finish() },
                 )
             }
+        }
+    }
+
+    /**
+     * Hand the link to a real browser. Never crash if the device has no default
+     * browser (ActivityNotFoundException reported in Android vitals): try the
+     * browser selector first, then a plain chooser that skips ScamRadar itself,
+     * then tell the user.
+     */
+    private fun openInBrowser(url: String) {
+        val uri = runCatching { Uri.parse(url) }.getOrNull() ?: return
+        val viaBrowser = Intent(Intent.ACTION_VIEW, uri)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .apply { selector = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_BROWSER) }
+        try {
+            startActivity(viaBrowser)
+            return
+        } catch (_: ActivityNotFoundException) {
+        } catch (_: SecurityException) {
+        }
+        try {
+            val plain = Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val chooser = Intent.createChooser(plain, "Open link with").apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    putExtra(
+                        Intent.EXTRA_EXCLUDE_COMPONENTS,
+                        arrayOf(ComponentName(this@UrlGuardActivity, UrlGuardActivity::class.java)),
+                    )
+                }
+            }
+            startActivity(chooser)
+        } catch (_: Exception) {
+            Toast.makeText(this, "No browser app is installed to open this link.", Toast.LENGTH_LONG).show()
         }
     }
 }

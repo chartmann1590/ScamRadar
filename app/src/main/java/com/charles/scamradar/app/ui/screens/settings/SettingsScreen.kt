@@ -909,14 +909,24 @@ fun SettingsScreen(
             title = { Text("Delete account?") },
             text = {
                 Text(
-                    "This permanently deletes your sign-in account. Any family pod you host will stop working for its members. This can't be undone."
+                    "This permanently deletes your sign-in account and removes you from your family pod, including your member name. Any family pod you host will stop working for its members. Scan history stays only on this phone; clear it with Clear scan history. This can't be undone."
                 )
             },
             confirmButton = {
                 Button(
                     onClick = {
                         showDeleteAccountDialog = false
-                        coroutineScope.launch { authRepo.deleteAccount() }
+                        coroutineScope.launch {
+                            val msg = when (val r = authRepo.deleteAccount()) {
+                                com.charles.scamradar.app.auth.AuthRepository.DeleteOutcome.Deleted ->
+                                    "Your account and family pod membership were deleted."
+                                com.charles.scamradar.app.auth.AuthRepository.DeleteOutcome.NeedsRecentSignIn ->
+                                    "For your security, sign out, sign in again, then tap Delete account once more."
+                                is com.charles.scamradar.app.auth.AuthRepository.DeleteOutcome.Failed ->
+                                    "Couldn't delete your account: ${r.reason}"
+                            }
+                            android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_LONG).show()
+                        }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
@@ -1008,7 +1018,7 @@ private fun SettingsActionRow(
 
 private fun openUrl(context: android.content.Context, url: String) {
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-    context.startActivity(intent)
+    runCatching { context.startActivity(intent) }
 }
 
 private fun formatModelSize(bytes: Long): String {

@@ -132,7 +132,8 @@ fun ShieldSettingsScreen(onBack: () -> Unit) {
                         Text("Grant notification access", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         Text(
                             "Live Shield needs notification access to scan incoming message previews for scams the moment they arrive. " +
-                                "This is processed entirely on your device — nothing is uploaded, logged, or seen by us. " +
+                                "The sender name and preview text of notifications from the apps you pick are checked on this device only and never uploaded. " +
+                                "Only flagged ones are saved, in your on-device history. " +
                                 "You can revoke this at any time from Android Settings.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -140,7 +141,7 @@ fun ShieldSettingsScreen(onBack: () -> Unit) {
                         Spacer(Modifier.height(8.dp))
                         OutlinedButton(
                             onClick = {
-                                context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                                runCatching { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
                             },
                             modifier = Modifier.fillMaxWidth(),
                         ) { Text("Open Android settings") }

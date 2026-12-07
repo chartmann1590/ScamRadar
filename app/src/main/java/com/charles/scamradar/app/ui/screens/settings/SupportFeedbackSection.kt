@@ -167,11 +167,11 @@ private fun ReportProblemDialog(repo: BugReportRepo, onDismiss: () -> Unit) {
     var email by remember { mutableStateOf("") }
     var selectedImage by remember { mutableStateOf<Uri?>(null) }
     var isSubmitting by remember { mutableStateOf(false) }
-    var message by remember { mutableStateOf<String?>(GithubClient.configurationError) }
+    var message by remember { mutableStateOf<String?>(null) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         selectedImage = uri
     }
-    val canSubmit = GithubClient.isConfigured && title.isNotBlank() && description.isNotBlank() && !isSubmitting
+    val canSubmit = title.isNotBlank() && description.isNotBlank() && !isSubmitting
 
     AlertDialog(
         onDismissRequest = { if (!isSubmitting) onDismiss() },
@@ -236,7 +236,20 @@ private fun ReportProblemDialog(repo: BugReportRepo, onDismiss: () -> Unit) {
         confirmButton = {
             Button(
                 enabled = canSubmit,
-                onClick = {
+                onClick = submit@{
+                    if (!GithubClient.isConfigured) {
+                        // Store builds carry no tracker token: send the report by email instead.
+                        val body = buildIssueBody(
+                            description = description,
+                            name = name,
+                            email = email,
+                            attachmentUrl = null,
+                            diagnostics = if (includeDiagnostics) DiagnosticsHelper.collectMarkdown(context) else null
+                        )
+                        val sent = sendFeedbackEmail(context, "ScamRadar feedback: ${title.trim()}", body, selectedImage)
+                        if (sent) onDismiss() else message = "No email app found. Please write to $SUPPORT_EMAIL."
+                        return@submit
+                    }
                     isSubmitting = true
                     message = null
                     scope.launch {
@@ -531,4 +544,31 @@ private fun buildCommentBody(reply: String, attachmentUrl: String?): String = bu
         appendLine()
         appendLine("![Screenshot]($it)")
     }
+}
+
+
+private const val SUPPORT_EMAIL = "charles.h.hartmann1@gmail.com"
+
+private fun sendFeedbackEmail(
+    context: android.content.Context,
+    subject: String,
+    body: String,
+    image: Uri?,
+): Boolean {
+    val intent = if (image != null) {
+        android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+            type = "message/rfc822"
+            putExtra(android.content.Intent.EXTRA_STREAM, image)
+            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+    } else {
+        android.content.Intent(android.content.Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+    }.apply {
+        putExtra(android.content.Intent.EXTRA_EMAIL, arrayOf(SUPPORT_EMAIL))
+        putExtra(android.content.Intent.EXTRA_SUBJECT, subject)
+        putExtra(android.content.Intent.EXTRA_TEXT, body)
+    }
+    return runCatching {
+        context.startActivity(android.content.Intent.createChooser(intent, "Send feedback"))
+    }.isSuccess
 }

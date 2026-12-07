@@ -1,6 +1,8 @@
 package com.charles.scamradar.app.ui.navigation
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -105,7 +107,13 @@ fun ScamRadarNavHost(
     val authRepository = remember { com.charles.scamradar.app.auth.AuthRepository(context) }
     val currentUser by authRepository.authState.collectAsState(initial = authRepository.currentUser)
     val isSignedIn = currentUser != null
-    val showBanner = !adFree && currentRoute.isNotEmpty() && currentRoute != Screen.Onboarding.route
+    // No banner during onboarding, while a scan is running, or on the purchase screen,
+    // so an ad never sits under a button the user is about to tap.
+    val showBanner = !adFree && currentRoute.isNotEmpty() &&
+        currentRoute != Screen.Onboarding.route &&
+        currentRoute != Screen.Scanning.route &&
+        currentRoute != Screen.UrlScanning.route &&
+        currentRoute != Screen.Premium.route
 
     val classifierRouter = remember { ClassifierRouter(context) }
     val database = remember { AppDatabase.getInstance(context) }
@@ -154,7 +162,17 @@ fun ScamRadarNavHost(
             val bottomBarModifier = if (showBottomBar) Modifier
             else Modifier.windowInsetsPadding(WindowInsets.navigationBars)
             Column(modifier = bottomBarModifier) {
-                if (showBanner) AdBanner()
+                if (showBanner) {
+                    AdBanner()
+                    // Clear separation between the ad and the navigation bar to avoid
+                    // accidental ad clicks (AdMob placement policy).
+                    if (showBottomBar) {
+                        androidx.compose.foundation.layout.Spacer(
+                            Modifier.height(10.dp)
+                        )
+                        androidx.compose.material3.HorizontalDivider()
+                    }
+                }
                 if (showBottomBar) {
                     BottomNavBar(
                         currentRoute = currentRoute,
@@ -270,7 +288,10 @@ fun ScamRadarNavHost(
                             navController.navigate(nextRoute) { popUpTo(Screen.Scan.route) }
                         }
                         val activity = context as? android.app.Activity
-                        if (activity != null && !careMode && !seniorMode && !adFree) {
+                        // Never hold back a scam warning behind an ad.
+                        if (activity != null && !careMode && !seniorMode && !adFree &&
+                            scanResult.verdict != Verdict.LIKELY_SCAM
+                        ) {
                             InterstitialController.maybeShow(activity, navigateToResult)
                         } else {
                             navigateToResult()

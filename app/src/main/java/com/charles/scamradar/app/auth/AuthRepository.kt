@@ -13,6 +13,7 @@ import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.tasks.await
 import java.security.MessageDigest
 import java.util.UUID
@@ -87,13 +88,43 @@ class AuthRepository(private val appContext: Context) {
         auth.signOut()
     }
 
-    /** Play Store account-deletion policy requires an in-app path to delete
-     * the account, not just local data. Firestore family membership docs are
-     * left in place (they're keyed by uid and become orphaned but contain no
-     * personal data) — deleting the auth account itself is what matters here. */
-    suspend fun deleteAccount(): Boolean {
-        val user = auth.currentUser ?: return false
-        return runCatching { user.delete().await(); true }.getOrDefault(false)
+    sealed interface DeleteOutcome {
+        data object Deleted : DeleteOutcome
+        data object NeedsRecentSignIn : DeleteOutcome
+        data class Failed(val reason: String) : DeleteOutcome
+    }
+
+    /**
+     * Play account-deletion policy: delete the account and the data tied to it.
+     * Removes this user's family-pod membership (member label) and verifier
+     * entry, hands off any pod they organize, clears the local pod code, and then
+     * deletes the Firebase Auth account. Scan history never leaves the device and
+     * is cleared separately with "Clear history".
+     */
+    suspend fun deleteAccount(): DeleteOutcome {
+        val user = auth.currentUser ?: return DeleteOutcome.Failed("You're not signed in.")
+        val prefs = com.charles.scamradar.app.data.datastore.UserPrefs(appContext)
+        val code = runCatching { prefs.familyCode.first() }.getOrDefault("")
+        if (code.isNotBlank()) {
+            val family = com.charles.scamradar.app.family.FamilyRepository(appContext)
+            runCatching { family.syncOrganizerStatus(code, active = false) }
+            runCatching {
+                com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                    .collection("families").document(code)
+                    .collection("verifiers").document(user.uid)
+                    .delete().await()
+            }
+            runCatching { family.leaveFamily(code) }
+        }
+        return try {
+            user.delete().await()
+            runCatching { prefs.setFamilyCode("") }
+            DeleteOutcome.Deleted
+        } catch (e: com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException) {
+            DeleteOutcome.NeedsRecentSignIn
+        } catch (e: Exception) {
+            DeleteOutcome.Failed(friendlyMessage(e))
+        }
     }
 
     private fun friendlyMessage(t: Throwable): String {

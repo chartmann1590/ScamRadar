@@ -215,9 +215,11 @@ fun RecoveryWizardScreen(
                                     notes = notes,
                                 )
                             )
-                            context.startActivity(
-                                Intent.createChooser(builder.shareIntent(file), "Share incident PDF")
-                            )
+                            runCatching {
+                                context.startActivity(
+                                    Intent.createChooser(builder.shareIntent(file), "Share incident PDF")
+                                )
+                            }
                         },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
@@ -265,9 +267,11 @@ fun RecoveryWizardScreen(
                         onClick = {
                             val bundler = EvidenceBundler(context)
                             val file = bundler.bundle(scanResult)
-                            context.startActivity(
-                                Intent.createChooser(bundler.shareIntent(file), "Share evidence ZIP")
-                            )
+                            runCatching {
+                                context.startActivity(
+                                    Intent.createChooser(bundler.shareIntent(file), "Share evidence ZIP")
+                                )
+                            }
                         },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),

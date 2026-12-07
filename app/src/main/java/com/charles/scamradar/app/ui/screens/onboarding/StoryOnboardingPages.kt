@@ -62,13 +62,13 @@ private val pages = listOf(
         accent = Color(0xFF8B5CF6)
     ),
     StoryPage(
-        title = "Nothing leaves your phone.",
-        body = "Your messages stay yours. No cloud servers, no accounts, no tracking. The model runs locally on your device.",
+        title = "Scans stay on your phone.",
+        body = "The scam check runs on your device, so what you scan is not uploaded. It is only shared if you choose to send it to your family or report it.",
         icon = Icons.Default.Lock,
         accent = Color(0xFF10B981)
     ),
     StoryPage(
-        title = "Always on. Always free.",
+        title = "Always within reach.",
         body = "Share any suspicious message to ScamRadar from your share sheet, widget, or quick tile. Get the verdict in 3 seconds.",
         icon = Icons.Default.Shield,
         accent = Color(0xFF2D4FE0)

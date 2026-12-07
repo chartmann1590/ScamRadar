@@ -88,7 +88,8 @@ fun ShieldOnboardingSheet(
             )
 
             Text(
-                text = "Live Shield reads incoming message notifications on this phone and flags scams the moment they arrive — without you pasting anything.",
+                text = "Live Shield uses Android notification access to read the notifications that the messaging apps you choose post on this phone, " +
+                    "including the sender name and message preview text, and checks them for scams the moment they arrive.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -98,7 +99,8 @@ fun ShieldOnboardingSheet(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                BulletRow("Nothing leaves your phone — same on-device engine you already use")
+                BulletRow("Checked on this phone by the on-device engine; notification text is never uploaded or shared")
+                BulletRow("Only notifications flagged as suspicious are saved, in your on-device scan history, which you can clear")
                 BulletRow("You choose which messaging apps it watches")
                 BulletRow("Pause for an hour or a day with one tap")
                 BulletRow("Off by default; you control the master switch")
@@ -123,7 +125,7 @@ fun ShieldOnboardingSheet(
                 modifier = Modifier.fillMaxWidth().height(56.dp),
                 shape = RoundedCornerShape(16.dp),
             ) {
-                Text("Turn on Live Shield", style = MaterialTheme.typography.titleMedium)
+                Text("Agree and turn on", style = MaterialTheme.typography.titleMedium)
             }
 
             OutlinedButton(
@@ -134,7 +136,7 @@ fun ShieldOnboardingSheet(
                 modifier = Modifier.fillMaxWidth().height(48.dp),
                 shape = RoundedCornerShape(16.dp),
             ) {
-                Text("Maybe later")
+                Text("No thanks")
             }
 
             Spacer(modifier = Modifier.height(12.dp))

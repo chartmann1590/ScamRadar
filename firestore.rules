@@ -121,7 +121,8 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(["uid", "memberLabel", "registeredAt"])
           && request.resource.data.memberLabel is string
           && request.resource.data.memberLabel.size() <= 32;
-        allow delete: if false;
+        // A user may remove their own verifier entry (account deletion).
+        allow delete: if request.auth != null && request.auth.uid == uid;
       }
     }
   }

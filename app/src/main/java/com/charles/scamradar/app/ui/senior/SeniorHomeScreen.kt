@@ -150,7 +150,7 @@ fun SeniorHomeScreen(
             Button(
                 onClick = {
                     val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$emergencyContact"))
-                    context.startActivity(intent)
+                    runCatching { context.startActivity(intent) }
                 },
                 modifier = Modifier
                     .fillMaxWidth()

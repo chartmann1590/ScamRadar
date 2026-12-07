@@ -191,19 +191,39 @@ private fun PlanCard(product: ProductDetails, onSubscribe: () -> Unit) {
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )
-            val price = product.subscriptionOfferDetails
+            val phases = product.subscriptionOfferDetails
                 ?.firstOrNull()
                 ?.pricingPhases
                 ?.pricingPhaseList
-                ?.firstOrNull()
-                ?.formattedPrice
-                ?: "—"
+                .orEmpty()
+            // The recurring phase is the last one; show its price and how often it bills,
+            // and spell out any trial or intro price before it (Play subscriptions policy).
+            val recurring = phases.lastOrNull()
             Text(
-                text = price,
+                text = recurring?.let { "${it.formattedPrice} ${perPeriod(it.billingPeriod)}" } ?: "—",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 4.dp),
             )
+            if (phases.size > 1 && recurring != null) {
+                val intro = phases.dropLast(1).joinToString(", then ") { phase ->
+                    val cycles = phase.billingCycleCount.coerceAtLeast(1)
+                    val span = spanOf(phase.billingPeriod, cycles)
+                    if (phase.priceAmountMicros == 0L) "Free for $span"
+                    else "${phase.formattedPrice} ${perPeriod(phase.billingPeriod)} for $span"
+                }
+                Text(
+                    text = "$intro, then ${recurring.formattedPrice} ${perPeriod(recurring.billingPeriod)} until you cancel.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            } else if (recurring != null) {
+                Text(
+                    text = "Billed ${perPeriod(recurring.billingPeriod).removePrefix("per ").let { "every $it" }} until you cancel.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
             Text(
                 text = product.name,
                 style = MaterialTheme.typography.bodyMedium,
@@ -215,4 +235,29 @@ private fun PlanCard(product: ProductDetails, onSubscribe: () -> Unit) {
             }
         }
     }
+}
+
+
+/** "P1M" -> "per month", "P1Y" -> "per year", "P1W" -> "per week", "P3M" -> "per 3 months". */
+private fun perPeriod(iso: String): String {
+    val (n, unit) = parsePeriod(iso) ?: return ""
+    return if (n == 1) "per $unit" else "per $n ${unit}s"
+}
+
+private fun spanOf(iso: String, cycles: Int): String {
+    val (n, unit) = parsePeriod(iso) ?: return iso
+    val total = n * cycles
+    return if (total == 1) "1 $unit" else "$total ${unit}s"
+}
+
+private fun parsePeriod(iso: String): Pair<Int, String>? {
+    val m = Regex("^P(\\d+)([DWMY])$").find(iso) ?: return null
+    val n = m.groupValues[1].toIntOrNull() ?: return null
+    val unit = when (m.groupValues[2]) {
+        "D" -> "day"
+        "W" -> "week"
+        "M" -> "month"
+        else -> "year"
+    }
+    return n to unit
 }

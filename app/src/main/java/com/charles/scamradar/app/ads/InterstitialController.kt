@@ -13,11 +13,15 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 object InterstitialController {
 
     private const val TAG = "InterstitialController"
-    private const val COOLDOWN_MS = 30_000L
+    // Show at most one interstitial every 3 minutes, and only after every
+    // third completed scan, so ads stay at natural breaks and never flood the user.
+    private const val COOLDOWN_MS = 180_000L
+    private const val SCANS_BETWEEN_ADS = 3
 
     private var loadedAd: InterstitialAd? = null
     private var isLoading: Boolean = false
     private var lastShownMs: Long = 0L
+    private var scansSinceLastAd: Int = 0
 
     fun preload(context: Context) {
         if (isLoading || loadedAd != null) return
@@ -44,6 +48,13 @@ object InterstitialController {
     fun maybeShow(activity: Activity, onDismiss: () -> Unit) {
         val now = System.currentTimeMillis()
         val ad = loadedAd
+        scansSinceLastAd++
+
+        if (scansSinceLastAd < SCANS_BETWEEN_ADS) {
+            if (ad == null) preload(activity.applicationContext)
+            onDismiss()
+            return
+        }
 
         if (ad == null) {
             preload(activity.applicationContext)
@@ -60,6 +71,7 @@ object InterstitialController {
             override fun onAdDismissedFullScreenContent() {
                 loadedAd = null
                 lastShownMs = System.currentTimeMillis()
+                scansSinceLastAd = 0
                 preload(activity.applicationContext)
                 onDismiss()
             }

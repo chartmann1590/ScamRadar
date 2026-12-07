@@ -81,6 +81,15 @@ fun ReportAnonymouslyButton(scanResult: ScanResult) {
             )
         }
     }
+    if (state == ReportState.Ready) {
+        Text(
+            text = "Sends up to 280 characters of this message to ScamRadar's community scam feed, with links, " +
+                "emails, phone numbers and long numbers removed. No name or account is attached.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp),
+        )
+    }
 }
 
 private enum class ReportState { Ready, Submitting, Submitted, Failed, NotEligible }

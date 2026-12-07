@@ -82,7 +82,7 @@
     <string name="perm_clipboard_title">Clipboard scan chip</string>
     <string name="perm_clipboard_rationale">When you copy a link or phone number, ScamRadar can offer a one-tap check. Android may show a clipboard message each time we read it — that\'s a system safety feature. You can disable this at any time.</string>
     <string name="perm_post_notifications_rationale">ScamRadar uses notifications to surface scam warnings, trending alerts, and family digests. You can disable any category in Settings.</string>
-    <string name="perm_microphone_rationale">Used only for the voicemail and AI-voice scam checks you initiate. Audio never leaves your phone.</string>
+    <string name="perm_microphone_rationale">Used only for the voicemail and call checks you start. Audio is transcribed on your phone and never uploaded.</string>
 
     <string name="premium_title">ScamRadar Premium</string>
     <string name="premium_subtitle">Recovery PDFs, evidence export, unlimited Shield apps, ad-free</string>
